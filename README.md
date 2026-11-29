@@ -23,5 +23,5 @@ Draca, Machin & Van Reenen (2011), https://doi.org/10.3886/E113772V1
 
 ## How to run
 
-1. Open `PS3_Group7.Rproj` in RStudio (R 4.6.2).
+1. Open `PS3_Group7.Rproj` in RStudio (R 4.6.2; packages haven 2.5.5, fixest 0.14.2, ggplot2 4.0.4).
 2. Run `replication_group_7.R` from top to bottom. It installs the packages `haven`, `fixest` and `ggplot2` and writes all tables (`Tables/`) and figures (`Figures/`) of the report.
