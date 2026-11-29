@@ -14,9 +14,9 @@ Draca, Machin & Van Reenen (2011), https://doi.org/10.3886/E113772V1
 ├── PS3_Group7.Rproj           RStudio project (sets the working directory)
 ├── replication_group_7.R      master script, runs the whole analysis
 ├── Data/
+│   ├── LICENSE.txt            license of the authors' data (CC BY 4.0)
 │   └── AEJ/
 │       └── main_fame.dta      firm panel (FAME) from the authors' replication package
-│       └── LICENSE.txt        license of the authors' data
 ├── Tables/                    created by replication_group_7.R
 └── Figures/                   created by replication_group_7.R
 ```
