@@ -76,8 +76,8 @@
   }
 
   const captionsA = {
-    pay: "Average pay per worker, change since 1998/99 (the last year before the law). Raw averages without controls; later years also include two rises of the minimum wage (Oct 2000 and Oct 2001) and firms entering or leaving the data. With controls the paper estimates +9%.",
-    margin: "Average profit margin (profit before interest, tax and depreciation ÷ sales). Raw averages without controls. Note how high the low-wage firms start, and that their margin peaks right before the law.",
+    pay: "Change in average pay since 1998/99, the last year before the law. Raw averages; with controls the paper estimates +9%.",
+    margin: "Average profit margin (profit ÷ sales). Raw averages. Low-wage firms start high and peak right before the law.",
   };
 
   function drawA() {
@@ -187,9 +187,9 @@
     { key: "corrected", label: "Our correction", color: COLORS.fix, step: 3 },
   ];
   const stepTexts = {
-    1: "Red line: the paper's estimate for every possible cutoff. It is below zero at every cutoff (margins fell more in low-wage firms) and clearly so up to about £13,700. At the paper's £12,000 it is −2.9 points.",
-    2: "Grey line: the same analysis for a law that never happened, pretending it started in April 1996. A fake law should show no effect, yet low-wage firms look different at almost every cutoff. The groups were not moving in parallel.",
-    3: "Teal line: the paper's method, but comparing firms that were equally profitable before the law. The fall in margins disappears at every cutoff.",
+    1: "The paper's method: below zero at every cutoff, so margins fell more in low-wage firms. At £12,000: −2.9 points.",
+    2: "A fake law in 1996 should show nothing. It shows an effect at most cutoffs: the two groups were not moving in parallel.",
+    3: "Our correction compares firms that were equally profitable before the law. The fall disappears at every cutoff.",
   };
 
   function drawB() {
@@ -219,7 +219,7 @@
     el("line", { x1: x(12000), x2: x(12000), y1: m.t, y2: Hh - m.b, stroke: "#cfc8bb", "stroke-dasharray": "2 3" }, svg);
 
     const visible = SERIES.filter((sr) => sr.step <= B.step);
-    visible.forEach((sr) => {
+    visible.filter((sr) => sr.step === B.step).forEach((sr) => {
       const up = C.map((r) => [x(r.cutoff), y(r[sr.key] + 1.96 * r[sr.key + "_se"])]);
       const lo = C.map((r) => [x(r.cutoff), y(r[sr.key] - 1.96 * r[sr.key + "_se"])]).reverse();
       el("path", { d: path(up.concat(lo)) + "Z", fill: sr.color, opacity: sr.key === "placebo" ? 0.08 : 0.1, "clip-path": "url(#plotClip)" }, svg);
@@ -291,8 +291,7 @@
       const lo = row.b - 1.96 * row.se, hi = row.b + 1.96 * row.se;
       return `<tr class="${row.step > B.step ? "dim" : ""}">
         <td><span class="row-name">${keySvg(row.color, row.dash)}<span>${row.name}<span class="row-sub">${row.sub}</span></span></span></td>
-        <td class="num">${f(row.b, row.unit)}</td>
-        <td class="num">${(row.se * 100).toFixed(1)}</td>
+        <td class="num">${f(row.b, row.unit)} <span class="se">(${(row.se * 100).toFixed(1)})</span></td>
         <td class="num">${f(lo, row.unit)} to ${f(hi, row.unit)}</td>
         <td>${v}</td></tr>`;
     }).join("");
