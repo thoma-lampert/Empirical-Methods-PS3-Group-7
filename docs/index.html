@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who paid for Britain's minimum wage?</title>
+<meta name="description" content="An interactive replication of Draca, Machin and Van Reenen (2011), Minimum Wages and Firm Profitability.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <span>Group 7 · Empirical Methods · University of Zurich</span>
+    <nav aria-label="Sections">
+      <a href="#pay">Pay</a>
+      <a href="#profits">Profits</a>
+      <a href="#meaning">So who paid?</a>
+      <a href="#questions">Test yourself</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero wrap">
+  <p class="kicker">A replication of Draca, Machin &amp; Van Reenen (2011)</p>
+  <h1>Britain's first minimum wage: who paid for it?</h1>
+  <p class="dek">In April 1999 the UK introduced a minimum wage of £3.60 an hour. Workers got a raise and jobs did not disappear. So who paid?</p>
+
+  <aside class="summary" aria-labelledby="summary-title">
+    <h2 id="summary-title" class="summary-title">The paper in one minute</h2>
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-num low" data-fill="wage"></span>
+        <span class="stat-label">pay in low-wage firms, compared with similar firms</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num low" data-fill="profit"></span>
+        <span class="stat-label">profit margin in the same firms</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num fix" data-fill="corrected"></span>
+        <span class="stat-label">once we compare firms that were equally profitable before</span>
+      </div>
+    </div>
+    <dl class="summary-list">
+      <div><dt>The question</dt><dd>Did firm owners pay for the minimum wage through lower profits?</dd></div>
+      <div><dt>The paper finds</dt><dd>Yes. Pay rose, and profit margins fell by about what the extra wages cost.</dd></div>
+      <div><dt>We find</dt><dd>The pay rise is solid. The profit fall mostly disappears once we account for the unusually good year these firms had just had.</dd></div>
+    </dl>
+  </aside>
+</section>
+
+<section id="pay" class="block">
+  <div class="wrap">
+    <h2>Pay rose where the wage floor bit</h2>
+    <p class="lede">We follow <span data-fill="nFirms"></span> British firms for six years: <span class="tag low">low-wage firms</span> paying under £12,000 a year per worker, and <span class="tag other">other firms</span> paying £12,000 to £20,000, which the law barely touched.</p>
+  </div>
+
+  <figure class="chart-card wrap-wide" id="chartA">
+    <div class="controls">
+      <div class="seg" role="group" aria-label="What to show">
+        <button type="button" data-metric="pay" aria-pressed="true">Pay growth</button>
+        <button type="button" data-metric="margin" aria-pressed="false">Profit margin</button>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="cfToggle">
+        <span class="switch-track" aria-hidden="true"></span>
+        <span>Show the path without the law</span>
+      </label>
+    </div>
+    <p class="hint">The dashed path shows where low-wage firms would be had they moved like the others. The gap is the effect of the law.</p>
+    <div class="chart" id="chartA-plot" role="img" aria-label="Line chart of yearly averages for low-wage firms and other firms, 1996/97 to 2001/02."></div>
+    <figcaption id="chartA-caption"></figcaption>
+  </figure>
+</section>
+
+<section id="profits" class="block alt">
+  <div class="wrap">
+    <h2>Profits fell. But does it hold up?</h2>
+    <p class="lede">The paper counts a firm as low-wage below £12,000. Move the cutoff: every point is a new estimate from the authors' data.</p>
+  </div>
+
+  <figure class="chart-card wrap-wide" id="chartB">
+    <div class="steps" role="group" aria-label="Build up the chart">
+      <button type="button" data-step="1" aria-pressed="true"><b>1</b> The paper</button>
+      <button type="button" data-step="2" aria-pressed="false"><b>2</b> Fake-law test</button>
+      <button type="button" data-step="3" aria-pressed="false"><b>3</b> Our correction</button>
+    </div>
+    <p class="step-text" id="stepText" aria-live="polite"></p>
+
+    <div class="slider-row">
+      <label for="cutoff" class="slider-label">Low-wage firm = pay below <output id="cutoffOut" for="cutoff">£12,000</output> per worker <span class="muted">· <span id="nLowOut">254</span> firms</span></label>
+      <input type="range" id="cutoff" min="10000" max="16000" step="100" value="12000">
+      <div class="slider-ends"><span>£10,000</span><button type="button" class="link" id="resetCutoff">Back to the paper's £12,000</button><span>£16,000</span></div>
+    </div>
+
+    <div class="chart" id="chartB-plot" role="img" aria-label="Estimated effect on profit margins for every cutoff between 10,000 and 16,000 pounds, with 95 percent ranges."></div>
+    <figcaption>Effect on the profit margin in percentage points, with 95% range. Below zero = margins fell more in low-wage firms.</figcaption>
+
+    <div class="table-wrap">
+      <table class="results">
+        <caption>Results at <span id="tableCutoff">£12,000</span></caption>
+        <thead>
+          <tr><th scope="col">What we estimate</th><th scope="col" class="num">Effect (std. error)</th><th scope="col" class="num">95% range</th><th scope="col">Verdict</th></tr>
+        </thead>
+        <tbody id="resultsBody"></tbody>
+      </table>
+      <p class="table-note">"Clear" = the 95% range excludes zero. At £12,000: Table 2 of the paper and our extension. The paper's placebo table uses £10,800 in 1996 prices: +1.5 (1.1).</p>
+    </div>
+  </figure>
+</section>
+
+<section id="meaning" class="block">
+  <div class="wrap prose">
+    <h2>So who paid?</h2>
+    <ol class="takeaways">
+      <li><b>Workers gained.</b> Pay in low-wage firms rose about 9% more than elsewhere, and the fake-law test shows no such rise before 1999.</li>
+      <li><b>The profit fall is fragile.</b> Low-wage firms started out unusually profitable (<span data-fill="initLow"></span> against <span data-fill="initOther"></span>). Like a striker after a career-best season, firms coming off a lucky year tend to fall back, law or no law.</li>
+      <li><b>The truth is likely in between.</b> Our correction may go too far, so owners probably paid part of the cost, but less than the paper suggests.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="questions" class="block alt">
+  <div class="wrap prose">
+    <h2>Test yourself</h2>
+    <p class="lede">Three exam-style questions, harder as you go. Try them on paper first.</p>
+
+    <article class="q">
+      <header class="q-head"><span class="q-num">Q1</span><h3>Reading the result</h3><span class="q-pts">5 points</span></header>
+      <p>Effect of being a low-wage firm after 1999: profit margin <b>−0.029</b> (SE 0.012), log pay <b>+0.090</b>. Margin before the law: 12.8%. Wages are 27% of sales.</p>
+      <ol class="parts">
+        <li>
+          <p>(a) Is the profit effect significant at 5%? <span class="pts">1 pt</span></p>
+          <div class="pick" data-correct="yes" data-yes="Right: t = 0.029 / 0.012 ≈ 2.4 > 1.96." data-no="Not quite. Divide the coefficient by its standard error.">
+            <button type="button" data-val="yes">Yes</button><button type="button" data-val="no">No</button>
+            <span class="pick-fb" aria-live="polite"></span>
+          </div>
+        </li>
+        <li><p>(b) Is it economically large? <span class="pts">2 pts</span></p></li>
+        <li><p>(c) If firms only paid the higher wages and changed nothing else, how much should margins fall? <span class="pts">2 pts</span></p></li>
+      </ol>
+      <details>
+        <summary>Show answer</summary>
+        <div class="answer">
+          <p><b>(a)</b> Yes: t ≈ 2.4 &gt; 1.96.</p>
+          <p><b>(b)</b> Yes: 2.9 of 12.8 points is about a quarter of the margin.</p>
+          <p><b>(c)</b> 0.27 × 0.090 ≈ 0.024. Close to 0.029, and the paper cannot reject equality (p = 0.66): profits absorbed the cost.</p>
+        </div>
+      </details>
+    </article>
+
+    <article class="q">
+      <header class="q-head"><span class="q-num">Q2</span><h3>Signing the bias</h3><span class="q-pts">6 points</span></header>
+      <p>Low-wage status is set in one year, 1998/99. Before the law, low-wage firms' margins averaged 12.4%, other firms' 7.3%.</p>
+      <ol class="parts">
+        <li><p>(a) Why could the estimate pick up mean reversion? Two sentences. <span class="pts">2 pts</span></p></li>
+        <li>
+          <p>(b) What is the sign of the bias? <span class="pts">2 pts</span></p>
+          <div class="pick" data-correct="neg" data-neg="Right: high starting margins fall back (−), and low-wage firms start higher (+)." data-zero="Not quite. Is starting margin related to being low-wage?" data-pos="Not quite. Multiply the two signs: effect of starting margin, and its link to treatment.">
+            <button type="button" data-val="neg">Negative</button><button type="button" data-val="zero">None</button><button type="button" data-val="pos">Positive</button>
+            <span class="pick-fb" aria-live="polite"></span>
+          </div>
+        </li>
+        <li><p>(c) Controlling for each firm's pre-law margin moves the estimate from −0.029 to −0.001. Does this fit (b)? <span class="pts">2 pts</span></p></li>
+      </ol>
+      <details>
+        <summary>Show answer</summary>
+        <div class="answer">
+          <p><b>(a)</b> A firm with a briefly low wage bill in 1998/99 is more likely to be classed low-wage, and the same shock inflates its margin. When the shock fades, the margin falls anyway, and the comparison reads it as a policy effect.</p>
+          <p><b>(b)</b> Negative. Omitted: starting margin × post-1999, with effect λ₂ &lt; 0. It is positively related to treatment. Bias = (−)(+) &lt; 0: the paper overstates the fall.</p>
+          <p><b>(c)</b> Yes: the estimate moves toward zero, as predicted.</p>
+        </div>
+      </details>
+    </article>
+
+    <article class="q">
+      <header class="q-head"><span class="q-num">Q3</span><h3>Choosing the method</h3><span class="q-pts">7 points</span></header>
+      <p>The paper uses pooled OLS without firm fixed effects.</p>
+      <ol class="parts">
+        <li>
+          <p>(a) Would firm fixed effects remove the mean-reversion bias? Why? <span class="pts">3 pts</span></p>
+          <div class="pick" data-correct="no" data-no="Right: fixed effects remove permanent differences, but the lucky year is temporary." data-yes="Not quite. What do fixed effects remove: permanent or temporary differences?">
+            <button type="button" data-val="yes">Yes</button><button type="button" data-val="no">No</button>
+            <span class="pick-fb" aria-live="polite"></span>
+          </div>
+        </li>
+        <li><p>(b) Which estimate do you believe, −0.029 or −0.001? What would you do next? <span class="pts">4 pts</span></p></li>
+      </ol>
+      <details>
+        <summary>Show answer</summary>
+        <div class="answer">
+          <p><b>(a)</b> No. Fixed effects remove what is permanent about a firm. The bias comes from a temporary shock in the pre-law years; the within-firm fall after it remains and is still read as the effect. (They would help with firms entering and leaving the unbalanced panel.)</p>
+          <p><b>(b)</b> Neither fully. −0.029 is too negative: mean reversion, and the fake-law test fails. −0.001 may overcorrect, because the starting margin uses the same years as the regression. Next: measure it in earlier years (1993/94–1995/96), or instrument low-wage status with pay two years earlier.</p>
+        </div>
+      </details>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h2 class="footer-title">Sources</h2>
+      <p>Draca, M., Machin, S. &amp; Van Reenen, J. (2011). Minimum Wages and Firm Profitability. <i>American Economic Journal: Applied Economics</i>, 3(1), 129–151. <a href="https://doi.org/10.1257/app.3.1.129">doi.org/10.1257/app.3.1.129</a></p>
+      <p>Data: the authors' replication package (FAME company accounts). <a href="https://doi.org/10.3886/E113772V1">doi.org/10.3886/E113772V1</a></p>
+    </div>
+    <div>
+      <h2 class="footer-title">Method</h2>
+      <p>Difference-in-differences, pooled OLS with industry, region and year dummies and workforce controls; standard errors clustered by firm. <span data-fill="nObs"></span> firm-years, financial years 1996/97 to 2001/02. Every number is computed by <code>website/build_data.R</code>.</p>
+      <p><a href="https://github.com/thoma-lampert/Empirical-Methods-PS3-Group-7">Code on GitHub</a></p>
+    </div>
+  </div>
+  <p class="wrap footer-small">Group 7 · Empirical Methods, University of Zurich, HS 2026 · A student project, not affiliated with the authors.</p>
+</footer>
+
+<div class="tooltip" id="tooltip" role="status" hidden></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
